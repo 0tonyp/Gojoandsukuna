@@ -9,7 +9,8 @@ e classifica os erros:
   (b) INTERNOS     — símbolo não encontrado cujo `location:` é uma classe/pacote `jjk.*`
                      (um agente chamou algo que outro agente não escreveu, ou com outro nome).
   (c) DERIVADOS    — erros semânticos em arquivos que importam net.minecraft/net.fabricmc/com.mojang/
-                     org.slf4j/org.spongepowered (inconclusivos sem o classpath; só contagem, -v lista).
+                     org.slf4j/org.spongepowered, e membros "não encontrados" em classes jjk que estendem
+                     classes externas (podem ser herdados) — inconclusivos sem o classpath; só contagem, -v lista.
   (ext)            — símbolos/pacotes externos ausentes (esperado; só contagem).
 
 O javac para na fase de parse se houver erro de sintaxe; nesse caso o script roda uma 2ª passada sem os
@@ -62,6 +63,11 @@ SYMBOL_PREFIXES = ("compiler.err.cant.resolve", "compiler.err.doesnt.exist")
 DIAG = re.compile(r"^(?P<file>.+?\.java):(?P<line>\d+):(?P<col>\d+): (?P<key>compiler\.err\.[\w.]+)(?:: (?P<args>.*))?$")
 LOC = re.compile(r"\(compiler\.misc\.location(?P<v>\.1)?: (?P<kind>kindname\.[\w.]+), (?P<a>[^,()]*)(?:, (?P<b>[^()]*))?\)")
 IMPORT = re.compile(r"^\s*import\s+(static\s+)?([\w.]+?)(\.\*)?\s*;", re.M)
+TYPE_DECL = re.compile(r"\b(class|interface|record|enum)\s+(\w+)\s*(?:<[^{;]*?>)?\s*(?:\([^{;]*?\))?\s*"
+                       r"(?:extends\s+([\w.<>,?&\s\[\]]+?))?\s*(?:implements\s+([\w.<>,?&\s\[\]]+?))?\s*"
+                       r"(?:permits\s+[\w.,\s]+?)?\s*\{")
+JAVA_LANG = {"Object", "Runnable", "Comparable", "Record", "Enum", "Iterable", "AutoCloseable", "Cloneable",
+             "Exception", "RuntimeException", "Error", "Throwable", "Thread", "CharSequence"}
 
 
 def is_external(name):
@@ -77,20 +83,43 @@ def java_files():
     return sorted(out)
 
 
-def run_javac(files):
+def run_javac(files, raw=True):
     tmp = tempfile.mkdtemp(prefix="jjk-check-")
     argfile = os.path.join(tmp, "sources.txt")
     with open(argfile, "w", encoding="utf-8") as fh:
         for f in files:
             fh.write('"' + f.replace("\\", "/") + '"\n')
-    cmd = ["javac", "--release", "21", "-proc:none", "-encoding", "UTF-8", "-Xmaxerrs", "5000", "-Xmaxwarns", "0",
-           "-XDrawDiagnostics", "-d", os.path.join(tmp, "out"), "@" + argfile]
+    cmd = ["javac", "-J-Duser.language=en", "--release", "21", "-proc:none", "-encoding", "UTF-8",
+           "-Xmaxerrs", "5000", "-Xmaxwarns", "0"]
+    if raw:
+        cmd.append("-XDrawDiagnostics")
+    cmd += ["-d", os.path.join(tmp, "out"), "@" + argfile]
     try:
         p = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding="utf-8",
                            errors="replace")
         return p.returncode, p.stdout
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+def resolve_paths(files, raw_output):
+    """O javac em modo raw imprime só `Arquivo.java`; devolve o caminho absoluto de cada diagnóstico, na ordem.
+    Nome único → direto. Nome repetido em pacotes diferentes → 2ª execução em modo normal (mesma ordem, caminho completo)."""
+    by_base = collections.defaultdict(list)
+    for f in files:
+        by_base[os.path.basename(f)].append(os.path.abspath(f))
+    heads = []
+    for raw in raw_output.splitlines():
+        m = DIAG.match(raw.strip())
+        if m:
+            heads.append((os.path.basename(m.group("file")), int(m.group("line"))))
+    if all(len(by_base.get(b, [])) == 1 for b, _ in heads):
+        return [by_base[b][0] for b, _ in heads]
+    _code, normal = run_javac(files, raw=False)
+    full = re.findall(r"^(.+?\.java):(\d+): error: ", normal, re.M)
+    if len(full) == len(heads) and all(os.path.basename(p) == b and int(l) == line for (p, l), (b, line) in zip(full, heads)):
+        return [os.path.abspath(p) for p, _ in full]
+    return [(by_base.get(b) or [b])[0] for b, _ in heads]   # melhor esforço
 
 
 class FileInfo:
@@ -104,13 +133,26 @@ class FileInfo:
             text = ""
         self.simple = {}        # nome simples → nome qualificado importado
         self.ext_wildcard = False
+        self.ext_static_wildcard = False
         self.external = False
+        self.types = {}         # nome simples do tipo declarado no arquivo → lista de supertipos (nomes simples)
+        clean = re.sub(r"/\*.*?\*/|//[^\n]*", " ", text, flags=re.S)
+        for m in TYPE_DECL.finditer(clean):
+            supers = []
+            for group in (m.group(3), m.group(4)):
+                if group:
+                    for part in re.sub(r"<[^<>]*(?:<[^<>]*>[^<>]*)*>", "", group).split(","):
+                        part = part.strip().split(" ")[0]
+                        if part:
+                            supers.append(part)
+            self.types.setdefault(m.group(2), supers)
         for m in IMPORT.finditer(text):
             static, name, star = m.group(1), m.group(2), m.group(3)
             ext = is_external(name)
             self.external = self.external or ext
             if star:
                 self.ext_wildcard = self.ext_wildcard or ext
+                self.ext_static_wildcard = self.ext_static_wildcard or (ext and bool(static))
             else:
                 self.simple[name.rsplit(".", 1)[-1]] = name
                 if static:      # import static a.b.C.member → também registra C
@@ -123,14 +165,65 @@ class FileInfo:
         self.package = m.group(1) if m else ""
 
 
-def classify(output, infos):
+def external_ancestry(fqcn, infos, seen=None):
+    """True se a classe jjk (ou algum supertipo jjk dela) estende/implementa um tipo de fora do projeto
+    (Minecraft/Fabric...). Nesse caso, 'membro não encontrado' nela é inconclusivo: pode ser herdado."""
+    seen = seen or set()
+    if fqcn in seen:
+        return False
+    seen.add(fqcn)
+    parts = fqcn.split(".")
+    # acha o arquivo: jjk.a.Outer.Inner → jjk/a/Outer.java
+    for cut in range(len(parts), 0, -1):
+        path = os.path.abspath(os.path.join(SRC, *parts[:cut]) + ".java")
+        if os.path.isfile(path):
+            break
+    else:
+        return True          # classe jjk que nem existe: não dá para afirmar nada sobre os membros
+    info = infos.get(path) or infos.setdefault(path, FileInfo(path))
+    supers = info.types.get(parts[-1])
+    if supers is None:
+        return info.external
+    for sup in supers:
+        simple = sup.split(".")[-1]
+        if "." in sup and is_external(sup):
+            return True
+        if simple in JAVA_LANG or sup.startswith("java."):
+            continue
+        imported = info.simple.get(sup.split(".")[0])
+        if imported:
+            if is_external(imported):
+                return True
+            if imported.startswith("jjk"):
+                if external_ancestry(imported if "." not in sup else imported + sup[sup.index("."):], infos, seen):
+                    return True
+            continue
+        if simple in info.types:                       # tipo aninhado/irmão no mesmo arquivo
+            owner = ".".join(parts[:cut]) + ("" if simple == parts[cut - 1] else "." + simple)
+            if external_ancestry(owner, infos, seen):
+                return True
+            continue
+        same_pkg = os.path.join(os.path.dirname(path), simple + ".java")
+        if os.path.isfile(same_pkg):
+            if external_ancestry(info.package + "." + simple, infos, seen):
+                return True
+            continue
+        if info.ext_wildcard or not imported:
+            return True      # supertipo que não é do projeto nem java.lang → trata como externo
+    return False
+
+
+def classify(output, infos, files):
     """Devolve dict bucket → lista de (arquivo, linha, chave, descrição)."""
     buckets = {"a": [], "b": [], "c": [], "ext": []}
+    paths = resolve_paths(files, output)
+    index = -1
     for raw in output.splitlines():
         m = DIAG.match(raw.strip())
         if not m:
             continue
-        path = os.path.abspath(m.group("file"))
+        index += 1
+        path = paths[index]
         rel = os.path.relpath(path, ROOT)
         key = m.group("key")
         args = m.group("args") or ""
@@ -169,15 +262,18 @@ def classify(output, infos):
                     buckets["b" if where.startswith("jjk") or not where else "ext"].append(entry)
                 continue
             # método / variável / etc.
-            if not where:
+            if imported and is_external(imported):
+                buckets["ext"].append(entry)              # import static de classe externa
+            elif not where:
                 buckets["ext" if info.external else "b"].append(entry)
             elif where.startswith("jjk"):
-                own = where.split("<")[0]
-                own_file = os.path.join(SRC, *own.split(".")) + ".java"
-                same_file = os.path.abspath(own_file) == path or own.startswith(info.package + "." + os.path.basename(path)[:-5])
-                if same_file and info.external:
-                    # símbolo sem qualificador dentro da própria classe: quase sempre herdado de superclasse externa
-                    buckets["c"].append(entry)
+                own = where.split("<")[0].strip()
+                own_file = os.path.abspath(os.path.join(SRC, *own.split(".")) + ".java")
+                same_file = own_file == path or own.startswith(info.package + "." + os.path.basename(path)[:-5])
+                if same_file and info.ext_static_wildcard:
+                    buckets["c"].append(entry)            # pode vir de um import static externo com *
+                elif external_ancestry(own, infos):
+                    buckets["c"].append(entry)            # pode ser herdado de superclasse externa
                 else:
                     buckets["b"].append(entry)
             else:
@@ -214,7 +310,7 @@ def main():
     infos = {os.path.abspath(f): FileInfo(f) for f in files}
 
     _code, out = run_javac(files)
-    buckets = classify(out, infos)
+    buckets = classify(out, infos, files)
     syntax_files = sorted({e[0] for e in buckets["a"] if e[2].startswith(HARD_PREFIXES)})
     second_pass = False
     only_parse = buckets["a"] and not (buckets["b"] or buckets["c"] or buckets["ext"])
@@ -223,7 +319,7 @@ def main():
         broken = {os.path.abspath(os.path.join(ROOT, f)) for f in syntax_files}
         rest = [f for f in files if os.path.abspath(f) not in broken]
         _code2, out2 = run_javac(rest)
-        b2 = classify(out2, infos)
+        b2 = classify(out2, infos, rest)
         broken_names = {os.path.basename(f)[:-5] for f in broken}
 
         def from_broken(e):

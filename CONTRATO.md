@@ -228,7 +228,7 @@ public final class BlockQueueLogic<T> { BlockQueueLogic(int perTickBudget); bool
 | G build/testes/docs | `build.gradle`, `settings.gradle`, `gradle.properties`, wrapper, `jjk/logic/**` (menos os gerados), `src/test/java/**`, `jjk/gametest/**`, `tools/validate.py`, `tools/check_sources.py`, `scripts/**`, `README_PT.md` | `jjk.gametest.JJKGameTests` |
 
 Rede (A1 define os records em `jjk.core.net`, A2 consome): `KeyActionC2S(int action, boolean pressed, int mods)`, `SetSlotC2S(int loadout, int slot, String technique)`,
-`UseDirectC2S(String technique)`, `SetEyeModeC2S(int mode)`, `ConfigC2S(String json)`, `ScreenFxS2C(int type, float intensity, int ticks)`,
+`UseDirectC2S(String technique)`, `SetEyeModeC2S(int mode)`, `ConfigC2S(String json)`, `ScreenFxS2C(int fxType, float intensity, int ticks)`,
 `QuoteS2C(int speakerId, String langKey, int style)`, `ConfigS2C(String json)` — todos com `public static final CustomPacketPayload.Type<X> TYPE` e
 `public static final StreamCodec<RegistryFriendlyByteBuf, X> CODEC`. A1 registra TODOS os tipos (C2S e S2C) em `JJKNetwork.init()`; A2 só registra os receivers de cliente.
 Cliente: `ClientNet` encaminha `ScreenFxS2C` → `jjk.client.fx.ScreenFx.trigger(type, intensity, ticks)` e `QuoteS2C` → overlay de fala do HUD (A2).
