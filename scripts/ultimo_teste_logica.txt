@@ -1,4 +1,4 @@
-Testes de lógica pura (jjk.logic) — 2026-11-28 02:43:48 UTC
+Testes de lógica pura (jjk.logic) — 2026-11-28 02:49:50 UTC
 javac/java: javac 21.0.13.1 | JUnit Console 1.11.4 | código de saída: 0
 
 [         8 containers found      ]
