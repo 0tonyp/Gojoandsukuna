@@ -5,6 +5,7 @@ import java.util.Optional;
 import jjk.JJKIds;
 import jjk.JJKMod;
 import jjk.client.input.JJKKeys;
+import jjk.core.JJKAttachments;
 import jjk.core.JJKConfig;
 import jjk.core.JJKData;
 import jjk.logic.CharacterType;
@@ -33,7 +34,6 @@ public final class JJKHud {
     public static final int CYAN = 0x4FE3FF;
     public static final int CRIMSON = 0xD4122E;
     private static final int SLOT = 22, SLOT_GAP = 4;
-    private static final int ZONE_TICKS = 600; // Zona dura 30s (Black Flash)
 
     private static final int[] STATUS_FLAGS = {
             JJKIds.FLAG_INFINITY, JJKIds.FLAG_ZONE, JJKIds.FLAG_DOMAIN, JJKIds.FLAG_REINFORCE, JJKIds.FLAG_AMPLIFICATION,
@@ -106,7 +106,7 @@ public final class JJKHud {
     private static void render(GuiGraphicsExtractor g, DeltaTracker delta) {
         Minecraft mc = Minecraft.getInstance();
         LocalPlayer p = mc.player;
-        if (p == null || mc.level == null || mc.options.hideGui) return;
+        if (p == null || mc.level == null || mc.gui.hud.isHidden()) return;
         Font font = mc.font;
         int w = g.guiWidth();
         int h = g.guiHeight();
@@ -242,7 +242,9 @@ public final class JJKHud {
             Draw.frame(g, x, y, 18, 18, 3, Draw.argb(255, border), 0xD0080A10);
             Draw.tex(g, JJKIds.status(name), x + 1, y + 1, 16, 16, 16, 16);
             if (STATUS_FLAGS[i] == JJKIds.FLAG_ZONE && zoneStartTick >= 0) {
-                long left = ZONE_TICKS - (gameTime - zoneStartTick);
+                // fim real da Zona vem do Vitals sincronizado (leitura sem escrita); senão, cronômetro local
+                long left = p.getAttachedOrElse(JJKAttachments.VITALS, JJKAttachments.Vitals.DEFAULT).zoneUntil() - gameTime;
+                if (left <= 0 || left > JJKData.ZONE_TICKS) left = JJKData.ZONE_TICKS - (gameTime - zoneStartTick);
                 if (left > 0) {
                     Draw.textScaledCentered(g, font, ((left + 19) / 20) + "s", x + 9, y + 11, 0.75f, 0xFFFFF0A0, true);
                 }
@@ -345,7 +347,7 @@ public final class JJKHud {
                 flashText = null;
             } else {
                 float a = age < 120 ? age / 120f : age > FLASH_MS - 700 ? (FLASH_MS - age) / 700f : 1f;
-                int tw = font.width(flashText);
+                int tw = Draw.width(font, flashText);
                 int ty = y0 - 13;
                 Draw.chamfer(g, cx - tw / 2 - 5, ty - 2, tw + 10, 12, 3, Draw.argb(a * 0.55f, 0x05060A));
                 Draw.textCentered(g, font, flashText, cx, ty, Draw.argb(a, Draw.lerp(flashColor, 0xFFFFFF, 0.35f)), true);

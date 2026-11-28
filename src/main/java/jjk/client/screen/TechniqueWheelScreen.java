@@ -8,6 +8,7 @@ import jjk.JJKIds;
 import jjk.JJKMod;
 import jjk.client.hud.Draw;
 import jjk.client.hud.JJKHud;
+import jjk.client.input.JJKKeys;
 import jjk.core.JJKData;
 import jjk.core.net.SetSlotC2S;
 import jjk.core.net.UseDirectC2S;
@@ -21,6 +22,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -58,6 +60,7 @@ public final class TechniqueWheelScreen extends Screen {
     private double pressX, pressY;
     private boolean dragging;
     private boolean soundPlayed;
+    private boolean wheelKeyReleased;
     private final long openedMs = System.currentTimeMillis();
 
     public TechniqueWheelScreen() {
@@ -120,9 +123,11 @@ public final class TechniqueWheelScreen extends Screen {
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         // fundo próprio (sem blur vanilla): escurece o jogo + arte da roda
         float open = Draw.clamp01((System.currentTimeMillis() - openedMs) / 180f);
-        Draw.fill(g, 0, 0, this.width, this.height, Draw.argb(open * 0.72f, 0x020308));
+        // véu → arte da roda → véu: a arte fica escurecida sem "quadrado" visível em volta dela
+        Draw.fill(g, 0, 0, this.width, this.height, Draw.argb(open * 0.45f, 0x020308));
         int s = Math.round((outerR * 2 + 52) * (0.9f + 0.1f * open));
-        Draw.tex(g, JJKIds.TEX_WHEEL_BG, cx - s / 2, cy - s / 2, s, s, 256, 256, Draw.argb(open * 0.85f, 0x9AA0B4));
+        Draw.tex(g, JJKIds.TEX_WHEEL_BG, cx - s / 2, cy - s / 2, s, s, 256, 256);
+        Draw.fill(g, 0, 0, this.width, this.height, Draw.argb(open * 0.42f, 0x020308));
     }
 
     @Override
@@ -318,6 +323,31 @@ public final class TechniqueWheelScreen extends Screen {
                 y += 10;
             }
         }
+    }
+
+    // ------------------------------------------------------------------ teclado: H de novo fecha
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        try {
+            // só depois de a tecla ter sido solta uma vez (ignora o auto-repeat de quem abriu segurando H)
+            if (wheelKeyReleased && JJKKeys.WHEEL != null && JJKKeys.WHEEL.matches(event)) {
+                this.onClose();
+                return true;
+            }
+        } catch (Throwable t) {
+            JJKMod.LOGGER.error(JJKIds.LOG + "erro de teclado na roda", t);
+        }
+        return super.keyPressed(event);
+    }
+
+    @Override
+    public boolean keyReleased(KeyEvent event) {
+        try {
+            if (JJKKeys.WHEEL != null && JJKKeys.WHEEL.matches(event)) wheelKeyReleased = true;
+        } catch (Throwable t) {
+            JJKMod.LOGGER.error(JJKIds.LOG + "erro de teclado na roda", t);
+        }
+        return super.keyReleased(event);
     }
 
     // ------------------------------------------------------------------ mouse

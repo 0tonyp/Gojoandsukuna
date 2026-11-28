@@ -1,6 +1,5 @@
 package jjk.client.net;
 
-import java.lang.reflect.RecordComponent;
 import jjk.JJKIds;
 import jjk.JJKMod;
 import jjk.client.fx.ScreenFx;
@@ -15,45 +14,30 @@ import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 public final class ClientNet {
     private ClientNet() {}
 
+    /** Os handlers da Fabric já rodam na render thread (API_26_3.md §1); só blindamos com try/catch. */
     public static void init() {
-        ClientPlayNetworking.registerGlobalReceiver(ScreenFxS2C.TYPE, (payload, context) ->
-                context.client().execute(() -> {
-                    try {
-                        // O componente "type" do contrato colide com CustomPacketPayload.type(); A1 pode ter
-                        // renomeado o acessor. Lemos os 3 componentes do record pela ORDEM (int, float, int).
-                        int type = ((Number) component(payload, 0)).intValue();
-                        float intensity = ((Number) component(payload, 1)).floatValue();
-                        int ticks = ((Number) component(payload, 2)).intValue();
-                        ScreenFx.trigger(type, intensity, ticks);
-                    } catch (Throwable t) {
-                        JJKMod.LOGGER.error(JJKIds.LOG + "erro ao aplicar efeito de tela", t);
-                    }
-                }));
+        ClientPlayNetworking.registerGlobalReceiver(ScreenFxS2C.TYPE, (payload, context) -> {
+            try {
+                ScreenFx.trigger(payload.fxType(), payload.intensity(), payload.ticks());
+            } catch (Throwable t) {
+                JJKMod.LOGGER.error(JJKIds.LOG + "erro ao aplicar efeito de tela", t);
+            }
+        });
 
-        ClientPlayNetworking.registerGlobalReceiver(QuoteS2C.TYPE, (payload, context) ->
-                context.client().execute(() -> {
-                    try {
-                        QuoteOverlay.push(payload.speakerId(), payload.langKey(), payload.style());
-                    } catch (Throwable t) {
-                        JJKMod.LOGGER.error(JJKIds.LOG + "erro ao mostrar fala", t);
-                    }
-                }));
+        ClientPlayNetworking.registerGlobalReceiver(QuoteS2C.TYPE, (payload, context) -> {
+            try {
+                QuoteOverlay.push(payload.speakerId(), payload.langKey(), payload.style());
+            } catch (Throwable t) {
+                JJKMod.LOGGER.error(JJKIds.LOG + "erro ao mostrar fala", t);
+            }
+        });
 
-        ClientPlayNetworking.registerGlobalReceiver(ConfigS2C.TYPE, (payload, context) ->
-                context.client().execute(() -> {
-                    try {
-                        JJKConfig.fromJson(payload.json());
-                    } catch (Throwable t) {
-                        JJKMod.LOGGER.error(JJKIds.LOG + "erro ao aplicar config do servidor", t);
-                    }
-                }));
-    }
-
-    private static Object component(Object record, int index) throws ReflectiveOperationException {
-        RecordComponent[] rc = record.getClass().getRecordComponents();
-        if (rc == null || index >= rc.length) throw new NoSuchFieldException("componente " + index + " de " + record.getClass());
-        java.lang.reflect.Method m = rc[index].getAccessor();
-        m.setAccessible(true);
-        return m.invoke(record);
+        ClientPlayNetworking.registerGlobalReceiver(ConfigS2C.TYPE, (payload, context) -> {
+            try {
+                JJKConfig.fromJson(payload.json());
+            } catch (Throwable t) {
+                JJKMod.LOGGER.error(JJKIds.LOG + "erro ao aplicar config do servidor", t);
+            }
+        });
     }
 }

@@ -1,12 +1,12 @@
 package jjk.client.hud;
 
+import java.util.ArrayList;
 import java.util.List;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.util.FormattedCharSequence;
 
 /**
  * ÚNICO ponto que toca a API de desenho 2D do Minecraft (GuiGraphicsExtractor).
@@ -127,7 +127,10 @@ public final class Draw {
     }
 
     // ------------------------------------------------------------------ texto
+    // Só a sobrecarga CONFIRMADA em API_26_3.md §4 é usada: text(Font, String, x, y, argb, boolean shadow).
     private static boolean visible(int argb) { return (argb >>> 24) > 3; }
+
+    public static int width(Font font, Component c) { return c == null ? 0 : font.width(c.getString()); }
 
     public static void text(GuiGraphicsExtractor g, Font font, String s, int x, int y, int argb, boolean shadow) {
         if (!visible(argb) || s == null || s.isEmpty()) return;
@@ -135,8 +138,8 @@ public final class Draw {
     }
 
     public static void text(GuiGraphicsExtractor g, Font font, Component c, int x, int y, int argb, boolean shadow) {
-        if (!visible(argb) || c == null) return;
-        g.text(font, c, x, y, argb, shadow);
+        if (c == null) return;
+        text(g, font, c.getString(), x, y, argb, shadow);
     }
 
     public static void textCentered(GuiGraphicsExtractor g, Font font, String s, int cx, int y, int argb, boolean shadow) {
@@ -146,15 +149,15 @@ public final class Draw {
 
     public static void textCentered(GuiGraphicsExtractor g, Font font, Component c, int cx, int y, int argb, boolean shadow) {
         if (c == null) return;
-        text(g, font, c, cx - font.width(c) / 2, y, argb, shadow);
+        textCentered(g, font, c.getString(), cx, y, argb, shadow);
     }
 
-    /** Texto em escala (âncora no canto superior esquerdo). */
+    /** Texto em escala (âncora no canto superior esquerdo). pose() = org.joml.Matrix3x2fStack (2D). */
     public static void textScaled(GuiGraphicsExtractor g, Font font, String s, float x, float y, float scale, int argb, boolean shadow) {
         if (!visible(argb) || s == null || s.isEmpty()) return;
         g.pose().pushMatrix();
         g.pose().translate(x, y);
-        g.pose().scale(scale, scale);
+        g.pose().scale(scale);
         g.text(font, s, 0, 0, argb, shadow);
         g.pose().popMatrix();
     }
@@ -169,13 +172,36 @@ public final class Draw {
         textScaled(g, font, s, rightX - font.width(s) * scale, y, scale, argb, shadow);
     }
 
+    /** Quebra de linha própria (por palavras), só com Font.width(String). */
+    public static List<String> wrapLines(Font font, String text, int width) {
+        List<String> out = new ArrayList<>();
+        if (text == null) return out;
+        int max = Math.max(20, width);
+        for (String para : text.split("\n")) {
+            StringBuilder line = new StringBuilder();
+            for (String word : para.split(" ")) {
+                if (word.isEmpty()) continue;
+                String candidate = line.length() == 0 ? word : line + " " + word;
+                if (line.length() == 0 || font.width(candidate) <= max) {
+                    line.setLength(0);
+                    line.append(candidate);
+                } else {
+                    out.add(line.toString());
+                    line.setLength(0);
+                    line.append(word);
+                }
+            }
+            out.add(line.toString());
+        }
+        return out;
+    }
+
     /** Texto com quebra de linha; devolve a altura usada. */
     public static int wrapped(GuiGraphicsExtractor g, Font font, Component c, int x, int y, int width, int argb) {
         if (c == null) return 0;
-        List<FormattedCharSequence> lines = font.split(c, Math.max(20, width));
         int yy = y;
-        for (FormattedCharSequence line : lines) {
-            if (visible(argb)) g.text(font, line, x, yy, argb, false);
+        for (String line : wrapLines(font, c.getString(), width)) {
+            text(g, font, line, x, yy, argb, false);
             yy += font.lineHeight + 1;
         }
         return yy - y;
@@ -183,14 +209,21 @@ public final class Draw {
 
     public static int wrappedHeight(Font font, Component c, int width) {
         if (c == null) return 0;
-        return font.split(c, Math.max(20, width)).size() * (font.lineHeight + 1);
+        return wrapLines(font, c.getString(), width).size() * (font.lineHeight + 1);
     }
 
     // ------------------------------------------------------------------ texturas
-    /** Desenha a textura inteira (texW×texH) esticada em w×h, com tinta ARGB. */
+    /**
+     * Desenha a textura INTEIRA esticada em w×h usando a sobrecarga confirmada de 10 args
+     * (texW/texH = w/h → UV 0..1). {@code texW/texH} reais ficam só como documentação.
+     * Tinta: a API de cor do blit não foi confirmada, então escurecer = véu preto por cima
+     * (alpha = 1 - brilho médio do RGB de {@code argb}); 0xFFFFFFFF = sem véu.
+     */
     public static void tex(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int texW, int texH, int argb) {
         if (w <= 0 || h <= 0) return;
-        g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, 0f, 0f, w, h, texW, texH, texW, texH, argb);
+        g.blit(RenderPipelines.GUI_TEXTURED, id, x, y, 0f, 0f, w, h, w, h);
+        float bright = (((argb >> 16) & 255) + ((argb >> 8) & 255) + (argb & 255)) / 765f;
+        if (bright < 0.98f) g.fill(x, y, x + w, y + h, argb(1f - bright, 0x000000));
     }
 
     public static void tex(GuiGraphicsExtractor g, Identifier id, int x, int y, int w, int h, int texW, int texH) {

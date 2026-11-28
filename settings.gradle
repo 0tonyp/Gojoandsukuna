@@ -9,5 +9,5 @@ pluginManagement {
 	}
 }
 
-// Igual ao id do mod é "jjk"; o nome do projeto define o nome base do jar.
+// O id do mod é "jjk"; o nome do projeto é o nome base do jar.
 rootProject.name = 'jjk-gojo-sukuna'

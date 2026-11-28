@@ -54,7 +54,7 @@ public final class StatusScreen extends Screen {
             }
         }
         this.addRenderableWidget(Button.builder(Component.translatable("gui.jjk.status.config"),
-                b -> Minecraft.getInstance().setScreen(new ConfigScreen(this)))
+                b -> Minecraft.getInstance().gui.setScreen(new ConfigScreen(this)))
                 .bounds(left + PW - 100, by, 100, 20).build());
     }
 
@@ -131,7 +131,7 @@ public final class StatusScreen extends Screen {
             Draw.text(g, font, Component.translatable("gui.jjk.status.fingers", fingers), x + 15, y, 0xFFFFFFFF, false);
             int stage = FingerProgression.marksStage(fingers);
             Component marks = Component.translatable("gui.jjk.status.marks", stage, Component.translatable("gui.jjk.status.marks." + stage));
-            Draw.text(g, font, marks, left + PW - 10 - font.width(marks), y, 0xFFFF8A9A, false);
+            Draw.text(g, font, marks, left + PW - 10 - Draw.width(font, marks), y, 0xFFFF8A9A, false);
             y += 13;
             // 20 marcadores de dedo, com losango nos marcos que liberam técnicas
             int mw = 11, gap = 3;
@@ -176,8 +176,8 @@ public final class StatusScreen extends Screen {
         }
 
         if (hoverList != null) {
-            int tw = font.width(Component.translatable("gui.jjk.status.unlocks_at", hoverFinger));
-            for (TechniqueSpec s : hoverList) tw = Math.max(tw, font.width(Component.translatable(s.nameKey())) + 6);
+            int tw = Draw.width(font, Component.translatable("gui.jjk.status.unlocks_at", hoverFinger));
+            for (TechniqueSpec s : hoverList) tw = Math.max(tw, Draw.width(font, Component.translatable(s.nameKey())) + 8);
             int th = 14 + hoverList.size() * 10;
             int hx = Math.max(2, Math.min(mouseX + 8, this.width - tw - 12));
             int hy = Math.max(2, mouseY - th - 4);

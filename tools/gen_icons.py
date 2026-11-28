@@ -1180,8 +1180,7 @@ def mod_icon(n=128):
     c.rect(0, 108, n, 110, (176, 92, 255))
     c.text(38, 112, "JJK", WH, (90, 30, 170), 3.0)
     c.spark(104, 119, 6, RD); c.spark(24, 119, 6, CY)
-    im = c.im.resize((n, n), Image.BOX)
-    b = np.array(im)
+    b = np.array(c.im)
     edge = (xx < 3) | (yy < 3) | (xx >= n - 3) | (yy >= n - 3)
     b[edge] = (10, 8, 16, 255)
     for cx, cy in ((0, 0), (n - 1, 0), (0, n - 1), (n - 1, n - 1)):

@@ -79,7 +79,7 @@ public final class JJKKeys {
     }
 
     private static KeyMapping reg(String name, int glfwKey, KeyMapping.Category category) {
-        return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, InputConstants.Type.KEYSYM, glfwKey, category));
+        return KeyMappingHelper.registerKeyMapping(new KeyMapping(name, InputConstants.Type.KEYBOARD, glfwKey, category));
     }
 
     // ------------------------------------------------------------------ consulta (HUD / telas)
@@ -177,9 +177,9 @@ public final class JJKKeys {
         boolean openStatus = false;
         while (WHEEL.consumeClick()) openWheel = true;
         while (STATUS.consumeClick()) openStatus = true;
-        if (mc.screen == null && !locked) {
-            if (openWheel && jjk) mc.setScreen(new TechniqueWheelScreen());
-            else if (openStatus) mc.setScreen(new StatusScreen());
+        if (mc.gui.screen() == null && !locked) {
+            if (openWheel && jjk) mc.gui.setScreen(new TechniqueWheelScreen());
+            else if (openStatus) mc.gui.setScreen(new StatusScreen());
         }
 
         int mods = mods(p);
