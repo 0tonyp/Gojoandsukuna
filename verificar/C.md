@@ -1,0 +1,25 @@
+# verificar/C.md — agente C (Sukuna + gerais). Sem build nesta sessão: conferir no primeiro compile.
+- src/main/java/jjk/technique/general/TechUtil.java:105 — campo público `Entity.hurtMarked` ainda existe em 26.3 (sincroniza velocidade p/ o cliente).
+- src/main/java/jjk/technique/general/TechUtil.java:109 — construtor `MobEffectInstance(Holder<MobEffect>, int, int, boolean ambient, boolean visible, boolean showIcon)`.
+- src/main/java/jjk/technique/general/TechUtil.java:116 — `MobEffectInstance.getEffect()` devolve `Holder<MobEffect>`; `MobEffect.getCategory()`; `LivingEntity.removeEffect(Holder)`.
+- src/main/java/jjk/technique/general/TechUtil.java:123 — `ServerPlayer.displayClientMessage(Component, boolean actionBar)` (nome em 26.3).
+- src/main/java/jjk/technique/general/TechUtil.java:129 — `BlockState.getCollisionShape(BlockGetter, BlockPos)`, `getDestroySpeed(BlockGetter, BlockPos)`, `getFluidState()`.
+- src/main/java/jjk/technique/general/TechUtil.java:81 — `Level.getEntitiesOfClass(Class, AABB)` (overload de 2 args).
+- src/main/java/jjk/technique/general/GeneralTechniques.java:60 — nomes pós-1.21.5: `MobEffects.STRENGTH/SPEED/RESISTANCE/SLOWNESS/WEAKNESS/GLOWING/DARKNESS` (antes DAMAGE_BOOST/MOVEMENT_SPEED/DAMAGE_RESISTANCE/MOVEMENT_SLOWDOWN).
+- src/main/java/jjk/technique/general/GeneralTechniques.java:311 — campo público `Entity.invulnerableTime` (i-frames da Investida).
+- src/main/java/jjk/technique/general/GeneralTechniques.java:177 — `Entity.setPos(double,double,double)` em EffectEntity sincroniza posição (FX que segue o caster); `isRemoved()`.
+- src/main/java/jjk/technique/general/GeneralTechniques.java:312 — `Entity.resetFallDistance()`; `onGround()`; `isInWater()`.
+- src/main/java/jjk/technique/general/GeneralTechniques.java:404 — `Component.translatable(String, Object...)` com Integer/Component como args.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:203 — `AttributeInstance.addOrUpdateTransientModifier(AttributeModifier)`, `removeModifier(Identifier)`, `new AttributeModifier(Identifier, double, Operation)`, `LivingEntity.getAttribute(Holder<Attribute>)`.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:213 — `Attributes.SCALE / STEP_HEIGHT / ENTITY_INTERACTION_RANGE / BLOCK_INTERACTION_RANGE`; `Operation.ADD_VALUE / ADD_MULTIPLIED_BASE`.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:91 — `Mob.getNavigation().moveTo(x,y,z,speed)`, `Mob.setTarget(null)`, interface `net.minecraft.world.entity.monster.Enemy`.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:356 — `Entity.teleportTo(double,double,double)` (Agarrar); `Entity.horizontalCollision` público.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:141 — `ServerPlayer.sendSystemMessage(Component)`.
+- src/main/java/jjk/technique/sukuna/SukunaTechniques.java:182 — `Entity.clearFire()` / `isOnFire()`.
+- src/main/java/jjk/technique/sukuna/SukunaFire.java:42 — `Entity.igniteForSeconds(float)`.
+- src/main/java/jjk/technique/sukuna/SukunaFire.java:218 — `DomainInstance.owner/center/radius` públicos e `sureHitVictims()`; `Domains.open` devolve false sem efeitos colaterais.
+- src/main/java/jjk/technique/sukuna/SukunaSlashes.java:39 — convenção do renderer (D2): roll 0 = crescente horizontal, 90 = vertical; yaw/pitch do FX no padrão vanilla (yaw = atan2(-x, z)).
+- src/main/java/jjk/technique/sukuna/SukunaSlashes.java:45 — o callback `onTick` do EffectEntity roda DEPOIS do movimento por `velocity` no mesmo tick (se rodar antes, só atrasa 1 tick; a varredura usa posição anterior→atual).
+- src/main/java/jjk/technique/sukuna/SukunaVoice.java:31 — `Entity.level()`, `LivingEntity.getRandom()` (RandomSource), `Level.getRandom()`.
+- src/main/java/jjk/technique/general/TechUtil.java:145 — `BlockBreaker.temp` aceita substituir AR por fogo e restaurar (fogo vanilla pode se espalhar conforme a gamerule).
+- Métodos de `TechniqueContext` (player/eye/look/target/aim/near/fail/anim/quote) precisam ser `public` (uso a partir de `jjk.technique.sukuna`/`general`).

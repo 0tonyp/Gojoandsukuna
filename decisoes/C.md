@@ -1,0 +1,19 @@
+# decisoes/C.md — agente C (Sukuna + gerais)
+- **Helper compartilhado**: `jjk.technique.general.TechUtil` (público) é usado pelos dois pacotes (vetores, `near` próprio para callbacks, fogo temporário, wrappers try/catch de `Tasks`/`onTick`, `guard` das ações). Não toca em nada do núcleo.
+- **Custo de CHANNEL/TOGGLE**: assumi que o REGISTRO drena o custo por segundo (Specs: "TOGGLE/CHANNEL por SEGUNDO"). As ações de canal (`dismantle_barrage`, `superior_reverse`, `reverse_technique`) NÃO drenam energia por conta própria. `dismantle_barrage` para sozinho em 200 ticks.
+- **Passivas que gastam**: `superior_regen` drena 2x o valor curado; `auto_reverse` drena o custo da spec (100) e usa `JJKData.setCooldown(e, "auto_reverse", spec.cooldown())`.
+- **Boss sem hold**: quando `ctx.player() == null`, técnicas CHARGE usam carga mínima (Fuga/Clivar carregado 0.6; Corte do Mundo 1.0) e o Corte do Mundo dispensa `heldTicks >= 10`.
+- **Clivar sem alvo vivo**: fatia o bloco tocado (até dureza 50, raio 1.3) — "adapta-se à resistência". Sem alvo nem bloco → `msg.jjk.no_target` (não gasta).
+- **Clivar carregado**: até 45% da vida máx (15% + 30%*carga), limite absoluto 50 + 70*carga (antes de `power`), cai 6 ticks depois (lento) e paralisa o alvo.
+- **Fuga**: a flecha é `EffectEntity FX_FUGA_ARROW` com `velocity`; o impacto é detectado varrendo posição anterior→ATUAL lida a cada tick (Azul/qualquer coisa pode desviá-la). Explode ao tocar bloco sólido, entidade ou ao fim do voo (60 ticks).
+- **Desmantelar**: mesma varredura por tick (Vermelho pode desviar). Corta blocos com dureza ≤ 0.6 no centro e nas duas pontas da lâmina (eixo inclinado pelo roll); bloco mais duro para o corte.
+- **shrine_fuga**: a Fuga final só explode se o domínio terminou naturalmente (último tick visto ≥ 228 de 240); se estilhaçou num choque, não explode. O `onEnd` não recebe o motivo, então uso um contador próprio no tick.
+- **Medidor de domínio**: consumido (`addDomainMeter(-100)`) só DEPOIS de `Domains.open` devolver true.
+- **Santuário**: Clivar (alvos `isJJK`) = min(3 + 4% vida máx, 12) por pulso; Desmantelar (resto) = 5 por pulso; pulsos a cada 5 ticks com `TECHNIQUE|SURE_HIT|NO_KNOCKBACK`; 28 amostras de bloco/tick com dureza ≤ 0.6.
+- **Forma Verdadeira**: modificadores TRANSIENTES (ids `jjk:true_form_*`) reaplicados a cada 40 ticks ligados (sobrevive a relog porque a flag persiste); também +0.5 de STEP_HEIGHT.
+- **finger_hunger**: memória em mapa estático por UUID (reinicia com o servidor → sem anúncio falso no primeiro tick). Título usa a `nameKey()` da primeira técnica liberada como subtítulo; lista completa vai no chat (`msg.jjk.unlocked`).
+- **Reforço**: ao desligar remove Força/Velocidade/Resistência (inclusive se vieram de poção).
+- **Domínio Simples**: quebra se `isSprinting()` ou deslocamento horizontal > 0.25 bloco/tick; desliga via `TechniqueRegistry.setToggle` 1 tick depois (fora da iteração do registro).
+- **Sem dano de queda** (saltos/investida): `resetFallDistance()` a cada tick da tarefa (pode sobrar no máx. a queda de 1 tick).
+- **Falas**: cooldown de 70 ticks por caster em `SukunaVoice`; nomes de técnica marcantes (`say`) sempre saem; desprezo (`maybe`) tem chance + cooldown; "Você foi magnífico." quando morre alvo com vida máx ≥ 80 ou `isJJK`.
+- **Lang**: não escrevi `technique.jjk.<id>`/`.desc` (não estava na minha lista); só `quote.jjk.sukuna.*`, `quote.jjk.general.veil`, `msg.jjk.*` e `title.jjk.*` que uso.
