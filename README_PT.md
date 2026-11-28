@@ -98,6 +98,82 @@ estiver apertada; *liga/desliga* gastam energia por segundo enquanto ligadas.
 Colunas: custo em energia amaldiçoada (`/s` = por segundo enquanto ativa), cooldown em segundos, dedos = mínimo de dedos do Sukuna.
 
 <!-- TABELA_TECNICAS:INICIO (gerado por tools/gen_readme_table.py — não editar à mão) -->
+### Gerais (qualquer personagem) — 10 técnicas
+
+| # | Técnica | id | Tecla / como usar | Custo | Cooldown | Dedos |
+|--:|---|---|---|--:|--:|--:|
+| 1 | **Reforço de Energia** | `reinforcement` | Gojo: **Shift + B** · Sukuna: **B** (liga/desliga) | 8/s | 1 s | — |
+| 2 | **Black Flash (Kokusen)** | `black_flash` | Passiva (automática) | — | — | — |
+| 3 | **Técnica Reversa** | `reverse_technique` | segurar **C** | 60/s | 1 s | — |
+| 4 | **Reversa Automática** | `auto_reverse` | Passiva (automática) | 100 por disparo | 120 s | — |
+| 5 | **Domínio Simples** | `simple_domain` | Loadout 3 · **G** (Gojo); Loadout 3 · **G** (Sukuna); *liga/desliga* | 15/s | 5 s | — |
+| 6 | **Amplificação de Domínio** | `domain_amplification` | Loadout 3 · **V** (Gojo); Loadout 3 · **V** (Sukuna); *liga/desliga* | 12/s | 3 s | — |
+| 7 | **Véu (Cortina)** | `veil` | Roda de técnicas (**H**) ou atribuir a um slot | 60 | 30 s | — |
+| 8 | **Investida** <br>↳ Shift → Salto Amaldiçoado · no ar → Salto Amaldiçoado | `dash` | Loadout 3 · **R** (Gojo); Loadout 3 · **R** (Sukuna) | 10 | 1,5 s | — |
+| 9 | **Salto Amaldiçoado** | `cursed_leap` | **R** no ar (Investida); Shift + **R** (Investida); ou roda (**H**) | 15 | 3 s | — |
+| 10 | **Sentir Energia** | `sense_energy` | Loadout 3 · **F** (Gojo) | 5 | 5 s | — |
+
+### Gojo Satoru — 26 técnicas
+
+| # | Técnica | id | Tecla / como usar | Custo | Cooldown | Dedos |
+|--:|---|---|---|--:|--:|--:|
+| 11 | **Infinito** <br>↳ Shift → Contra-Ataque do Infinito | `infinity` | **B** (liga/desliga) | 4/s | 0,5 s | — |
+| 12 | **Seis Olhos** | `six_eyes` | Passiva (automática) | — | — | — |
+| 13 | **Infinito Automático** | `auto_infinity` | Passiva (automática) | 30 por disparo | 2 s | — |
+| 14 | **Azul** <br>↳ segurar → Azul Carregado · Shift → Azul em Mim · no ar → Queda do Céu · correndo → Punho Azul | `blue` | Loadout 1 · **R** | 40 | 4 s | — |
+| 15 | **Azul Carregado** | `blue_charged` | segurar **R** (Azul); ou roda (**H**); *segurar e soltar* | 90 | 8 s | — |
+| 16 | **Azul em Mim** | `blue_self` | Shift + **R** (Azul); segurar **V** (Blink); ou roda (**H**) | 20 | 2 s | — |
+| 17 | **Azul em Cadeia** | `blue_chain` | Loadout 2 · **F** | 70 | 10 s | — |
+| 18 | **Punho Azul** | `blue_fist` | **R** correndo (Azul); ou roda (**H**) | 30 | 3 s | — |
+| 19 | **Azul Orbital** | `blue_orbital` | Loadout 2 · **R** | 60 | 15 s | — |
+| 20 | **Vermelho** <br>↳ segurar → Vermelho Carregado · Shift → Vermelho à Queima-Roupa · no ar → Vermelho de Longo Alcance · correndo → Vermelho à Queima-Roupa | `red` | Loadout 1 · **F** | 60 | 5 s | — |
+| 21 | **Vermelho Carregado** | `red_charged` | segurar **F** (Vermelho); ou roda (**H**); *segurar e soltar* | 130 | 12 s | — |
+| 22 | **Vermelho à Queima-Roupa** | `red_point_blank` | Shift + **F** (Vermelho); **F** correndo (Vermelho); ou roda (**H**) | 50 | 6 s | — |
+| 23 | **Vermelho de Longo Alcance** | `red_long_range` | **F** no ar (Vermelho); ou roda (**H**) | 70 | 7 s | — |
+| 24 | **Roxo** <br>↳ toque → Roxo Instantâneo · Shift → Roxo 200% · no ar → Chuva Roxa | `purple` | Loadout 1 · **G**; *segurar e soltar* | 300 | 30 s | — |
+| 25 | **Roxo 200%** | `purple_200` | Shift + **G** (Roxo); *segurar e soltar*; exige energia ≥ 99% | 1000 | 120 s | — |
+| 26 | **Roxo Instantâneo** | `purple_instant` | toque rápido em **G** (Roxo); ou roda (**H**) | 150 | 15 s | — |
+| 27 | **Chuva Roxa** | `purple_rain` | **G** no ar (Roxo); ou roda (**H**) | 400 | 60 s | — |
+| 28 | **Blink** <br>↳ segurar → Azul em Mim · Shift → Marca de Retorno | `blink` | Loadout 1 · **V** | 15 | 1 s | — |
+| 29 | **Marca de Retorno** | `return_mark` | Shift + **V** (Blink); ou roda (**H**) | 25 | 5 s | — |
+| 30 | **Levitação** | `levitation` | Loadout 2 · **G**; *liga/desliga* | 6/s | 1 s | — |
+| 31 | **Queda do Céu** | `sky_fall` | **R** no ar (Azul); ou roda (**H**) | 50 | 8 s | — |
+| 32 | **Contra-Ataque do Infinito** | `infinity_counter` | Shift + a tecla (com Infinito num slot); ou roda (**H**) | 40 | 6 s | — |
+| 33 | **Expansão de Domínio: Vazio Infinito** <br>↳ Shift → Domínio de 0,2 Segundo | `unlimited_void` | **X** (medidor de domínio 100%) | 400 | 180 s | — |
+| 34 | **Domínio de 0,2 Segundo** | `void_02` | **Shift + X** (medidor de domínio ≥ 50%) | 200 | 60 s | — |
+| 35 | **Hora do Ensino** | `teaching_time` | Loadout 2 · **V** | 80 | 45 s | — |
+| 36 | **Despertar** | `awakening` | Roda de técnicas (**H**) ou atribuir a um slot; exige energia ≥ 90% e vida ≤ 35% | — | 300 s | — |
+
+### Ryomen Sukuna — 24 técnicas
+
+| # | Técnica | id | Tecla / como usar | Custo | Cooldown | Dedos |
+|--:|---|---|---|--:|--:|--:|
+| 37 | **Aura do Rei** | `king_aura` | Passiva (automática) | — | — | 1 |
+| 38 | **Regeneração Superior** | `superior_regen` | Passiva (automática) | — | — | 1 |
+| 39 | **Fome de Dedos** | `finger_hunger` | Passiva (automática) | — | — | 1 |
+| 40 | **Desmantelar** <br>↳ segurar → Rajada de Desmantelar · Shift → Leque de Cortes · no ar → Grade de Cortes · correndo → Corte de Terreno | `dismantle` | Loadout 1 · **R** | 20 | 1 s | 1 |
+| 41 | **Leque de Cortes** | `dismantle_fan` | Shift + **R** (Desmantelar); ou roda (**H**) | 45 | 4 s | 2 |
+| 42 | **Rajada de Desmantelar** | `dismantle_barrage` | segurar **R** (Desmantelar); ou roda (**H**); *contínua enquanto segura* | 90/s | 5 s | 4 |
+| 43 | **Grade de Cortes** | `dismantle_grid` | **R** no ar (Desmantelar); ou roda (**H**) | 90 | 10 s | 8 |
+| 44 | **Corte de Terreno** | `terrain_cut` | **R** correndo (Desmantelar); ou roda (**H**) | 120 | 15 s | 12 |
+| 45 | **Clivar** <br>↳ segurar → Clivar Carregado · Shift → Agarrar e Arremessar · no ar → Salto do Rei · correndo → Combo de 4 Braços | `cleave` | Loadout 1 · **F** | 35 | 3 s | 3 |
+| 46 | **Clivar Carregado** | `cleave_charged` | segurar **F** (Clivar); ou roda (**H**); *segurar e soltar* | 80 | 8 s | 7 |
+| 47 | **Teia de Aranha** <br>↳ Shift → Rugido · no ar → Salto do Rei | `spider_web` | Loadout 1 · **V** | 100 | 12 s | 9 |
+| 48 | **Fuga — "Abrir"** <br>↳ toque → Lâmina de Fogo · Shift → Fuga Dispersa | `fuga` | Loadout 1 · **G**; *segurar e soltar* | 250 | 30 s | 10 |
+| 49 | **Fuga Dispersa** | `fuga_scatter` | Shift + **G** (Fuga — "Abrir"); ou roda (**H**) | 300 | 40 s | 14 |
+| 50 | **Lâmina de Fogo** | `fire_blade` | toque rápido em **G** (Fuga — "Abrir"); ou roda (**H**) | 60 | 6 s | 6 |
+| 51 | **Técnica Reversa Superior** | `superior_reverse` | segurar **C** (substitui a Técnica Reversa) | 50/s | 1 s | 6 |
+| 52 | **Regeneração Total** | `total_regen` | Loadout 3 · **F** | 400 | 180 s | 16 |
+| 53 | **Expansão de Domínio: Santuário Malevolente** <br>↳ Shift → Santuário + Fuga | `malevolent_shrine` | **X** (medidor de domínio 100%) | 500 | 180 s | 15 |
+| 54 | **Santuário + Fuga** | `shrine_fuga` | **Shift + X** (medidor de domínio 100%) | 700 | 240 s | 18 |
+| 55 | **Forma Verdadeira** | `true_form` | **Shift + B** (liga/desliga) | — | 5 s | 20 |
+| 56 | **Combo de 4 Braços** | `four_arm_combo` | **F** correndo (Clivar); ou roda (**H**) | 80 | 10 s | 20 |
+| 57 | **Corte do Mundo** | `world_slash` | Loadout 2 · **V**; *segurar e soltar* | 600 | 120 s | 20 |
+| 58 | **Salto do Rei** | `king_leap` | Loadout 2 · **R**; **F** no ar (Clivar); **V** no ar (Teia de Aranha) | 40 | 5 s | 5 |
+| 59 | **Agarrar e Arremessar** | `grab_throw` | Loadout 2 · **F**; Shift + **F** (Clivar) | 30 | 4 s | 5 |
+| 60 | **Rugido** | `roar` | Loadout 2 · **G**; Shift + **V** (Teia de Aranha) | 60 | 20 s | 11 |
+
+Total: **60 técnicas** (10 gerais, 26 do Gojo, 24 do Sukuna). Custo de técnicas *liga/desliga* e *contínuas* é por segundo; cooldown já em segundos (20 ticks = 1 s).
 <!-- TABELA_TECNICAS:FIM -->
 
 ## Comandos (`/jjk`, nível de operador 2)
