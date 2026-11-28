@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "jjk",
+  "version": "${version}",
+  "name": "JUJUTSU — O Mais Forte vs O Rei das Maldições",
+  "description": "Gojo Satoru & Ryomen Sukuna: técnicas, domínios, transformações e bosses.",
+  "authors": ["0tonyp"],
+  "license": "All-Rights-Reserved",
+  "icon": "assets/jjk/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["jjk.JJKMod"],
+    "client": ["jjk.client.JJKClient"],
+    "fabric-datagen": ["jjk.datagen.JJKDatagen"],
+    "fabric-gametest": ["jjk.gametest.JJKGameTests"]
+  },
+  "mixins": [
+    "jjk.mixins.json",
+    { "config": "jjk.client.mixins.json", "environment": "client" },
+    { "config": "jjk.models.mixins.json", "environment": "client" }
+  ],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.3",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}
