@@ -1,0 +1,242 @@
+{
+ "blue": {
+  "subtitle": "subtitles.jjk.blue",
+  "sounds": [
+   "jjk:blue"
+  ]
+ },
+ "blue_charge": {
+  "subtitle": "subtitles.jjk.blue_charge",
+  "sounds": [
+   "jjk:blue_charge"
+  ]
+ },
+ "red": {
+  "subtitle": "subtitles.jjk.red",
+  "sounds": [
+   "jjk:red"
+  ]
+ },
+ "red_charge": {
+  "subtitle": "subtitles.jjk.red_charge",
+  "sounds": [
+   "jjk:red_charge"
+  ]
+ },
+ "purple_charge": {
+  "subtitle": "subtitles.jjk.purple_charge",
+  "sounds": [
+   "jjk:purple_charge"
+  ]
+ },
+ "purple_fire": {
+  "subtitle": "subtitles.jjk.purple_fire",
+  "sounds": [
+   "jjk:purple_fire"
+  ]
+ },
+ "purple_impact": {
+  "subtitle": "subtitles.jjk.purple_impact",
+  "sounds": [
+   "jjk:purple_impact"
+  ]
+ },
+ "slash": {
+  "subtitle": "subtitles.jjk.slash",
+  "sounds": [
+   "jjk:slash"
+  ]
+ },
+ "slash_heavy": {
+  "subtitle": "subtitles.jjk.slash_heavy",
+  "sounds": [
+   "jjk:slash_heavy"
+  ]
+ },
+ "cleave": {
+  "subtitle": "subtitles.jjk.cleave",
+  "sounds": [
+   "jjk:cleave"
+  ]
+ },
+ "world_slash": {
+  "subtitle": "subtitles.jjk.world_slash",
+  "sounds": [
+   "jjk:world_slash"
+  ]
+ },
+ "fuga_charge": {
+  "subtitle": "subtitles.jjk.fuga_charge",
+  "sounds": [
+   "jjk:fuga_charge"
+  ]
+ },
+ "fuga_fire": {
+  "subtitle": "subtitles.jjk.fuga_fire",
+  "sounds": [
+   "jjk:fuga_fire"
+  ]
+ },
+ "fuga_explode": {
+  "subtitle": "subtitles.jjk.fuga_explode",
+  "sounds": [
+   "jjk:fuga_explode"
+  ]
+ },
+ "domain_void": {
+  "subtitle": "subtitles.jjk.domain_void",
+  "sounds": [
+   "jjk:domain_void"
+  ]
+ },
+ "domain_shrine": {
+  "subtitle": "subtitles.jjk.domain_shrine",
+  "sounds": [
+   "jjk:domain_shrine"
+  ]
+ },
+ "domain_clash": {
+  "subtitle": "subtitles.jjk.domain_clash",
+  "sounds": [
+   "jjk:domain_clash"
+  ]
+ },
+ "domain_shatter": {
+  "subtitle": "subtitles.jjk.domain_shatter",
+  "sounds": [
+   "jjk:domain_shatter"
+  ]
+ },
+ "black_flash": {
+  "subtitle": "subtitles.jjk.black_flash",
+  "sounds": [
+   "jjk:black_flash"
+  ]
+ },
+ "heal": {
+  "subtitle": "subtitles.jjk.heal",
+  "sounds": [
+   "jjk:heal"
+  ]
+ },
+ "dash": {
+  "subtitle": "subtitles.jjk.dash",
+  "sounds": [
+   "jjk:dash"
+  ]
+ },
+ "leap": {
+  "subtitle": "subtitles.jjk.leap",
+  "sounds": [
+   "jjk:leap"
+  ]
+ },
+ "impact": {
+  "subtitle": "subtitles.jjk.impact",
+  "sounds": [
+   "jjk:impact"
+  ]
+ },
+ "teleport": {
+  "subtitle": "subtitles.jjk.teleport",
+  "sounds": [
+   "jjk:teleport"
+  ]
+ },
+ "infinity_on": {
+  "subtitle": "subtitles.jjk.infinity_on",
+  "sounds": [
+   "jjk:infinity_on"
+  ]
+ },
+ "infinity_off": {
+  "subtitle": "subtitles.jjk.infinity_off",
+  "sounds": [
+   "jjk:infinity_off"
+  ]
+ },
+ "infinity_block": {
+  "subtitle": "subtitles.jjk.infinity_block",
+  "sounds": [
+   "jjk:infinity_block"
+  ]
+ },
+ "reinforce": {
+  "subtitle": "subtitles.jjk.reinforce",
+  "sounds": [
+   "jjk:reinforce"
+  ]
+ },
+ "simple_domain": {
+  "subtitle": "subtitles.jjk.simple_domain",
+  "sounds": [
+   "jjk:simple_domain"
+  ]
+ },
+ "amplification": {
+  "subtitle": "subtitles.jjk.amplification",
+  "sounds": [
+   "jjk:amplification"
+  ]
+ },
+ "veil": {
+  "subtitle": "subtitles.jjk.veil",
+  "sounds": [
+   "jjk:veil"
+  ]
+ },
+ "sense": {
+  "subtitle": "subtitles.jjk.sense",
+  "sounds": [
+   "jjk:sense"
+  ]
+ },
+ "roar": {
+  "subtitle": "subtitles.jjk.roar",
+  "sounds": [
+   "jjk:roar"
+  ]
+ },
+ "laugh": {
+  "subtitle": "subtitles.jjk.laugh",
+  "sounds": [
+   "jjk:laugh"
+  ]
+ },
+ "finger_eat": {
+  "subtitle": "subtitles.jjk.finger_eat",
+  "sounds": [
+   "jjk:finger_eat"
+  ]
+ },
+ "punch": {
+  "subtitle": "subtitles.jjk.punch",
+  "sounds": [
+   "jjk:punch"
+  ]
+ },
+ "awaken": {
+  "subtitle": "subtitles.jjk.awaken",
+  "sounds": [
+   "jjk:awaken"
+  ]
+ },
+ "ui_select": {
+  "subtitle": "subtitles.jjk.ui_select",
+  "sounds": [
+   "jjk:ui_select"
+  ]
+ },
+ "ui_wheel": {
+  "subtitle": "subtitles.jjk.ui_wheel",
+  "sounds": [
+   "jjk:ui_wheel"
+  ]
+ },
+ "exhausted": {
+  "subtitle": "subtitles.jjk.exhausted",
+  "sounds": [
+   "jjk:exhausted"
+  ]
+ }
+}

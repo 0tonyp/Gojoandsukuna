@@ -1,0 +1,20 @@
+{
+ "msg.jjk.amplification_blocks": "Domain Amplification blocks your innate technique.",
+ "msg.jjk.cooldown": "On cooldown: %ss.",
+ "msg.jjk.exhausted": "Exhausted! Your cursed energy is still recovering.",
+ "msg.jjk.loadout": "Loadout %s",
+ "msg.jjk.locked": "Technique locked.",
+ "msg.jjk.no_energy": "Not enough cursed energy.",
+ "msg.jjk.no_permission": "You don't have permission to change the config.",
+ "msg.jjk.paralyzed": "You are paralyzed!",
+ "quote.jjk.gojo.black_flash": "Oh, so that's what it feels like.",
+ "quote.jjk.sukuna.black_flash": "Hahaha! The black sparks smile upon me.",
+ "title.jjk.clash": "DOMAIN CLASH",
+ "title.jjk.clash.sub": "Two domains fight for the same space",
+ "title.jjk.clash.win": "DOMAIN PREVAILS",
+ "title.jjk.clash.win.sub": "Your domain swallowed the enemy's",
+ "title.jjk.clash.lose": "DOMAIN SHATTERED",
+ "title.jjk.clash.lose.sub": "Your domain was overwhelmed",
+ "title.jjk.domain.void": "Unlimited Void",
+ "title.jjk.domain.shrine": "Malevolent Shrine"
+}

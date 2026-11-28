@@ -1,0 +1,20 @@
+{
+ "msg.jjk.amplification_blocks": "A Amplificação de Domínio bloqueia sua técnica inata.",
+ "msg.jjk.cooldown": "Em recarga: %ss.",
+ "msg.jjk.exhausted": "Exausto! Sua energia amaldiçoada ainda está se recuperando.",
+ "msg.jjk.loadout": "Loadout %s",
+ "msg.jjk.locked": "Técnica bloqueada.",
+ "msg.jjk.no_energy": "Energia amaldiçoada insuficiente.",
+ "msg.jjk.no_permission": "Você não tem permissão para alterar a configuração.",
+ "msg.jjk.paralyzed": "Você está paralisado!",
+ "quote.jjk.gojo.black_flash": "Ah, então é essa a sensação.",
+ "quote.jjk.sukuna.black_flash": "Hahaha! As faíscas negras sorriem para mim.",
+ "title.jjk.clash": "CHOQUE DE DOMÍNIOS",
+ "title.jjk.clash.sub": "Os domínios disputam o mesmo espaço",
+ "title.jjk.clash.win": "DOMÍNIO DOMINANTE",
+ "title.jjk.clash.win.sub": "Seu domínio engoliu o do inimigo",
+ "title.jjk.clash.lose": "DOMÍNIO ESTILHAÇADO",
+ "title.jjk.clash.lose.sub": "Seu domínio foi sobrepujado",
+ "title.jjk.domain.void": "Vazio Infinito",
+ "title.jjk.domain.shrine": "Santuário Malevolente"
+}

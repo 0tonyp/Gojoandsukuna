@@ -1,0 +1,114 @@
+[ok] 0. tabela de técnicas (json x Specs.java, variantes, loadouts) — 60 verificados, 0 erros, 0 avisos
+[ok] 1. técnicas (ícone, som, partícula, tradução, implementação) — 60 verificados, 0 erros, 0 avisos
+[ok] 2. sons e partículas de JJKIds (40 sons, 18 partículas; 31/18 usados por técnicas) — 58 verificados, 0 erros, 40 avisos
+    aviso som 'amplification': legenda 'subtitles.jjk.amplification' ausente em pt_br, en_us
+    aviso som 'awaken': legenda 'subtitles.jjk.awaken' ausente em pt_br, en_us
+    aviso som 'black_flash': legenda 'subtitles.jjk.black_flash' ausente em pt_br, en_us
+    aviso som 'blue': legenda 'subtitles.jjk.blue' ausente em pt_br, en_us
+    aviso som 'blue_charge': legenda 'subtitles.jjk.blue_charge' ausente em pt_br, en_us
+    aviso som 'cleave': legenda 'subtitles.jjk.cleave' ausente em pt_br, en_us
+    aviso som 'dash': legenda 'subtitles.jjk.dash' ausente em pt_br, en_us
+    aviso som 'domain_clash': legenda 'subtitles.jjk.domain_clash' ausente em pt_br, en_us
+    aviso som 'domain_shatter': legenda 'subtitles.jjk.domain_shatter' ausente em pt_br, en_us
+    aviso som 'domain_shrine': legenda 'subtitles.jjk.domain_shrine' ausente em pt_br, en_us
+    aviso som 'domain_void': legenda 'subtitles.jjk.domain_void' ausente em pt_br, en_us
+    aviso som 'exhausted': legenda 'subtitles.jjk.exhausted' ausente em pt_br, en_us
+    aviso som 'finger_eat': legenda 'subtitles.jjk.finger_eat' ausente em pt_br, en_us
+    aviso som 'fuga_charge': legenda 'subtitles.jjk.fuga_charge' ausente em pt_br, en_us
+    aviso som 'fuga_explode': legenda 'subtitles.jjk.fuga_explode' ausente em pt_br, en_us
+    aviso som 'fuga_fire': legenda 'subtitles.jjk.fuga_fire' ausente em pt_br, en_us
+    aviso som 'heal': legenda 'subtitles.jjk.heal' ausente em pt_br, en_us
+    aviso som 'impact': legenda 'subtitles.jjk.impact' ausente em pt_br, en_us
+    aviso som 'infinity_block': legenda 'subtitles.jjk.infinity_block' ausente em pt_br, en_us
+    aviso som 'infinity_off': legenda 'subtitles.jjk.infinity_off' ausente em pt_br, en_us
+    aviso som 'infinity_on': legenda 'subtitles.jjk.infinity_on' ausente em pt_br, en_us
+    aviso som 'laugh': legenda 'subtitles.jjk.laugh' ausente em pt_br, en_us
+    aviso som 'leap': legenda 'subtitles.jjk.leap' ausente em pt_br, en_us
+    aviso som 'punch': legenda 'subtitles.jjk.punch' ausente em pt_br, en_us
+    aviso som 'purple_charge': legenda 'subtitles.jjk.purple_charge' ausente em pt_br, en_us
+    aviso som 'purple_fire': legenda 'subtitles.jjk.purple_fire' ausente em pt_br, en_us
+    aviso som 'purple_impact': legenda 'subtitles.jjk.purple_impact' ausente em pt_br, en_us
+    aviso som 'red': legenda 'subtitles.jjk.red' ausente em pt_br, en_us
+    aviso som 'red_charge': legenda 'subtitles.jjk.red_charge' ausente em pt_br, en_us
+    aviso som 'reinforce': legenda 'subtitles.jjk.reinforce' ausente em pt_br, en_us
+    aviso som 'roar': legenda 'subtitles.jjk.roar' ausente em pt_br, en_us
+    aviso som 'sense': legenda 'subtitles.jjk.sense' ausente em pt_br, en_us
+    aviso som 'simple_domain': legenda 'subtitles.jjk.simple_domain' ausente em pt_br, en_us
+    aviso som 'slash': legenda 'subtitles.jjk.slash' ausente em pt_br, en_us
+    aviso som 'slash_heavy': legenda 'subtitles.jjk.slash_heavy' ausente em pt_br, en_us
+    aviso som 'teleport': legenda 'subtitles.jjk.teleport' ausente em pt_br, en_us
+    aviso som 'ui_select': legenda 'subtitles.jjk.ui_select' ausente em pt_br, en_us
+    aviso som 'ui_wheel': legenda 'subtitles.jjk.ui_wheel' ausente em pt_br, en_us
+    aviso som 'veil': legenda 'subtitles.jjk.veil' ausente em pt_br, en_us
+    aviso som 'world_slash': legenda 'subtitles.jjk.world_slash' ausente em pt_br, en_us
+[FALHOU] 3. texturas referenciadas no código — 60 verificados, 18 erros, 0 avisos
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_aura.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_boss.png (referenciada em src/main/java/jjk/client/render/GojoBossRenderer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_boss_eyes.png (referenciada em src/main/java/jjk/client/render/GojoBossRenderer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_eyes.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_face.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_hair.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/gojo_uniform.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_boss.png (referenciada em src/main/java/jjk/client/render/SukunaBossRenderer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_boss_eyes.png (referenciada em src/main/java/jjk/client/render/SukunaBossRenderer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_eyes.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_hair.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_marks_1.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_marks_2.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_marks_3.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_marks_4.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_marks_5.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/sukuna_true_form.png (referenciada em src/main/java/jjk/client/render/JJKPlayerLayer.java)
+    ERRO  textura ausente assets/jjk/textures/entity/training_dummy.png (referenciada em src/main/java/jjk/client/render/TrainingDummyRenderer.java)
+[ok] 4. itens de JJKIds.ITEMS (definição, modelo, textura, tradução) — 6 verificados, 0 erros, 0 avisos
+[ok] 5. chaves quote/msg/title/gui/key usadas em .java — 217 verificados, 0 erros, 7 avisos
+    aviso chave montada por concatenação: 'gui.jjk.bossbar.' + ... em src/main/java/jjk/entity/JJKBoss.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'gui.jjk.kind.' + ... em src/main/java/jjk/client/screen/TechniqueWheelScreen.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'gui.jjk.stat.' + ... em src/main/java/jjk/client/screen/StatusScreen.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'gui.jjk.status.marks.' + ... em src/main/java/jjk/client/screen/StatusScreen.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'gui.jjk.variant.' + ... em src/main/java/jjk/client/hud/JJKHud.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'quote.jjk.boss.' + ... em src/main/java/jjk/entity/JJKBoss.java (só o prefixo foi verificado)
+    aviso chave montada por concatenação: 'quote.jjk.gojo.' + ... em src/main/java/jjk/technique/gojo/GojoQuotes.java (só o prefixo foi verificado)
+[ok] 6. pt_br e en_us com as mesmas chaves (480 / 480) — 480 verificados, 0 erros, 40 avisos
+    aviso sem legenda 'subtitles.jjk.amplification'
+    aviso sem legenda 'subtitles.jjk.awaken'
+    aviso sem legenda 'subtitles.jjk.black_flash'
+    aviso sem legenda 'subtitles.jjk.blue'
+    aviso sem legenda 'subtitles.jjk.blue_charge'
+    aviso sem legenda 'subtitles.jjk.cleave'
+    aviso sem legenda 'subtitles.jjk.dash'
+    aviso sem legenda 'subtitles.jjk.domain_clash'
+    aviso sem legenda 'subtitles.jjk.domain_shatter'
+    aviso sem legenda 'subtitles.jjk.domain_shrine'
+    aviso sem legenda 'subtitles.jjk.domain_void'
+    aviso sem legenda 'subtitles.jjk.exhausted'
+    aviso sem legenda 'subtitles.jjk.finger_eat'
+    aviso sem legenda 'subtitles.jjk.fuga_charge'
+    aviso sem legenda 'subtitles.jjk.fuga_explode'
+    aviso sem legenda 'subtitles.jjk.fuga_fire'
+    aviso sem legenda 'subtitles.jjk.heal'
+    aviso sem legenda 'subtitles.jjk.impact'
+    aviso sem legenda 'subtitles.jjk.infinity_block'
+    aviso sem legenda 'subtitles.jjk.infinity_off'
+    aviso sem legenda 'subtitles.jjk.infinity_on'
+    aviso sem legenda 'subtitles.jjk.laugh'
+    aviso sem legenda 'subtitles.jjk.leap'
+    aviso sem legenda 'subtitles.jjk.punch'
+    aviso sem legenda 'subtitles.jjk.purple_charge'
+    aviso sem legenda 'subtitles.jjk.purple_fire'
+    aviso sem legenda 'subtitles.jjk.purple_impact'
+    aviso sem legenda 'subtitles.jjk.red'
+    aviso sem legenda 'subtitles.jjk.red_charge'
+    aviso sem legenda 'subtitles.jjk.reinforce'
+    aviso sem legenda 'subtitles.jjk.roar'
+    aviso sem legenda 'subtitles.jjk.sense'
+    aviso sem legenda 'subtitles.jjk.simple_domain'
+    aviso sem legenda 'subtitles.jjk.slash'
+    aviso sem legenda 'subtitles.jjk.slash_heavy'
+    aviso sem legenda 'subtitles.jjk.teleport'
+    aviso sem legenda 'subtitles.jjk.ui_select'
+    aviso sem legenda 'subtitles.jjk.ui_wheel'
+    aviso sem legenda 'subtitles.jjk.veil'
+    aviso sem legenda 'subtitles.jjk.world_slash'
+
+RESUMO: 18 erros, 87 avisos — FALHOU

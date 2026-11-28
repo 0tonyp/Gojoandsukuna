@@ -1,0 +1,8 @@
+      28  cant.resolve.args
+
+(b) por local:
+       2  jjk.client.fx
+       1  jjk.client.net.ClientNet
+
+RESUMO: (a)=0  (b)=3  (c)=382  (ext)=4483
+OK: nenhum erro de sintaxe. Revise (b).
