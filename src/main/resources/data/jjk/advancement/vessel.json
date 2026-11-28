@@ -1,0 +1,28 @@
+{
+  "parent": "jjk:root",
+  "display": {
+    "icon": {
+      "id": "jjk:sukuna_finger"
+    },
+    "title": {
+      "translate": "advancements.jjk.vessel.title"
+    },
+    "description": {
+      "translate": "advancements.jjk.vessel.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ]
+}

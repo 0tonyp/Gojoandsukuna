@@ -1,0 +1,28 @@
+{
+  "parent": "jjk:domain_expansion",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancements.jjk.domain_clash.title"
+    },
+    "description": {
+      "translate": "advancements.jjk.domain_clash.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ]
+}

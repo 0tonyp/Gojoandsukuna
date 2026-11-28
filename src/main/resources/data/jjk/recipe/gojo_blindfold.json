@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "WSW",
+    "ENE",
+    "WSW"
+  ],
+  "key": {
+    "W": "minecraft:black_wool",
+    "S": "minecraft:string",
+    "E": "minecraft:ender_eye",
+    "N": "minecraft:nether_star"
+  },
+  "result": {
+    "id": "jjk:gojo_blindfold",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+// Igual ao id do mod é "jjk"; o nome do projeto define o nome base do jar.
+rootProject.name = 'jjk-gojo-sukuna'

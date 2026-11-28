@@ -1,0 +1,90 @@
+plugins {
+	// Minecraft 26.x não é ofuscado: plugin "fabric-loom" sem remapeamento e SEM linha de mappings.
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+base {
+	archivesName = project.archives_base_name
+}
+
+repositories {
+	// O Loom já adiciona os repositórios essenciais (Fabric, Mojang, Maven Central).
+}
+
+loom {
+	// Sem splitEnvironmentSourceSets(): o código de cliente fica em src/main/java/jjk/client.
+	mods {
+		"jjk" {
+			sourceSet sourceSets.main
+		}
+	}
+}
+
+fabricApi {
+	// ./gradlew runDatagen → src/main/generated (entrypoint fabric-datagen: jjk.datagen.JJKDatagen)
+	configureDataGeneration {
+		client = true
+	}
+
+	// ./gradlew runGameTest → GameTests de servidor (entrypoint fabric-gametest: jjk.gametest.JJKGameTests)
+	configureTests {
+		createSourceSet = false        // os testes moram em src/main/java/jjk/gametest
+		modId = "jjk"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = (findProperty('jjk_eula') ?: 'false').toString().toBoolean()
+	}
+}
+
+dependencies {
+	// Versões em gradle.properties
+	minecraft "com.mojang:minecraft:${project.minecraft_version}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Testes de lógica pura (jjk.logic) — JUnit 5
+	testImplementation platform("org.junit:junit-bom:${project.junit_version}")
+	testImplementation "org.junit.jupiter:junit-jupiter"
+	testRuntimeOnly "org.junit.platform:junit-platform-launcher"
+}
+
+processResources {
+	def version = project.version
+	inputs.property "version", version
+
+	filesMatching("fabric.mod.json") {
+		expand "version": version
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+test {
+	useJUnitPlatform()
+	testLogging {
+		events "failed", "skipped"
+		exceptionFormat "full"
+	}
+}
+
+// ./gradlew build → dist/jjk-gojo-sukuna-26.3.jar (jar pronto para a pasta mods)
+def distJarName = "jjk-gojo-sukuna-${project.minecraft_version}.jar"
+tasks.register('dist', Copy) {
+	group = 'build'
+	description = "Copia o jar do mod para dist/${distJarName}"
+	from(tasks.named('jar').flatMap { it.archiveFile })
+	into(layout.projectDirectory.dir('dist'))
+	rename { distJarName }
+}
+
+tasks.named('build') {
+	finalizedBy tasks.named('dist')
+}

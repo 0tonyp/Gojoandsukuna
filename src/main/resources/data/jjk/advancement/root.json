@@ -1,0 +1,39 @@
+{
+  "display": {
+    "icon": {
+      "id": "jjk:purification_talisman"
+    },
+    "title": {
+      "translate": "advancements.jjk.root.title"
+    },
+    "description": {
+      "translate": "advancements.jjk.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:block/crying_obsidian"
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    },
+    "has_cursed_object": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "#jjk:cursed_objects"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "code",
+      "has_cursed_object"
+    ]
+  ]
+}

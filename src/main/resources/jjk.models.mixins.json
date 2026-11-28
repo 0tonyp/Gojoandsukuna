@@ -3,6 +3,10 @@
   "minVersion": "0.8",
   "package": "jjk.mixin.models",
   "compatibilityLevel": "JAVA_25",
-  "client": [],
+  "client": [
+    "HumanoidModelMixin",
+    "LivingEntityRendererMixin",
+    "LivingEntityRenderStateMixin"
+  ],
   "injectors": { "defaultRequire": 1 }
 }

@@ -1,0 +1,28 @@
+{
+  "parent": "jjk:vessel",
+  "display": {
+    "icon": {
+      "id": "jjk:sukuna_finger"
+    },
+    "title": {
+      "translate": "advancements.jjk.king_of_curses.title"
+    },
+    "description": {
+      "translate": "advancements.jjk.king_of_curses.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "code"
+    ]
+  ]
+}
